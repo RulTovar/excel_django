@@ -6,7 +6,11 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 SECRET_KEY = os.environ.get('SECRET_KEY','django-insecure-0h^n$5nl#l4a)cox8z(mr3e+(m1e(z8v!zy2mca@l4on0y9aue')
 DEBUG = os.environ.get('DEBUG', 'True') == 'True'
-ALLOWED_HOSTS = os.environ.get('ALLOWED_HOSTS', 'localhost,127.0.0.1','excel-django.onrender.com').split(',')
+ALLOWED_HOSTS = [
+    'localhost',
+    '127.0.0.1',
+    'practica-django-kczi.onrender.com',
+]
 
 
 # Application definition
