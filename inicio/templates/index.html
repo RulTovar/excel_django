@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    Registro de alumnos
+{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <div class="text-center mb-4">
+        <h1>Registro de calificaciones</h1>
+        <p class="text-muted">
+            Información obtenida desde un archivo Excel
+        </p>
+    </div>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+            <h5>Total de alumnos registrados</h5>
+            <h2 class="text-primary">{{ total_alumnos }}</h2>
+        </div>
+    </div>
+
+    <div class="table-responsive">
+
+        <table class="table table-bordered table-hover align-middle">
+
+            <thead class="table-dark">
+                <tr>
+                    <th>Nombre completo</th>
+                    <th>Grado</th>
+                    <th>Calificación 1</th>
+                    <th>Calificación 2</th>
+                    <th>Calificación 3</th>
+                    <th>Promedio</th>
+                    <th>Estatus</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for alumno in alumnos %}
+
+                <tr>
+                    <td>{{ alumno.nombre }}</td>
+                    <td>{{ alumno.grado }}</td>
+                    <td>{{ alumno.calificacion1 }}</td>
+                    <td>{{ alumno.calificacion2 }}</td>
+                    <td>{{ alumno.calificacion3 }}</td>
+                    <td>
+                        <strong>{{ alumno.promedio }}</strong>
+                    </td>
+                    <td>
+
+                        {% if alumno.estatus == 'Aprobado' %}
+
+                            <span class="badge bg-success">
+                                Aprobado
+                            </span>
+
+                        {% else %}
+
+                            <span class="badge bg-danger">
+                                Reprobado
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+                </tr>
+
+                {% empty %}
+
+                <tr>
+                    <td colspan="7" class="text-center">
+                        No hay registros disponibles.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

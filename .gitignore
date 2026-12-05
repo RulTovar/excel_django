@@ -1,0 +1,19 @@
+# Entornos virtuales
+venv/
+env/
+
+# archivos python
+__pycache__/
+*.py[cod]
+
+# Variables de entorno
+.env
+
+# archivos locales
+.DS_Store
+
+# Archivos generados por Django
+staticfiles/
+
+# Base de datos
+db.sqlite3
